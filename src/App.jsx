@@ -68,15 +68,15 @@ const DEFAULT_SETTINGS = {
 
 const DEFAULT_PRODUCTS_BY_SITE = {
   site1: [
-    { id: "s1-p1", nameMn: "Бөмбөрүүл Уналтгүй Машин (Цэнхэр)", nameEn: "Bamburuel Drop-Resistant Car (Blue)", category: "машин", price: 29900, rating: 4.8, stock: 15, tags: ["bamburuel", "цэнхэр", "уналтгүй"], descriptionMn: "Хүүхэд амар атгаж, налж тэврээд тоглоход эвтэйхэн. Уналтад тэсвэртэй.", descriptionEn: "Easy to hold and hug. Drop-resistant and super fun for little hands.", accent: "blue", imageUrl: "" },
-    { id: "s1-p2", nameMn: "Улбар Шар Тоглоомын Бамбөрүүл (Жолоо барих)", nameEn: "Orange Bamburuel Toy (Steering Fun)", category: "bamburush", price: 34900, rating: 4.7, stock: 8, tags: ["bamburuel", "улбар шар", "шинэ"], descriptionMn: "Гараар түлхэж, эргэлт хийлгээд тоглоход зориулагдсан хөгжилтэй загвар.", descriptionEn: "Made for pushing, turning, and endless giggles.", accent: "orange", imageUrl: "" },
+    { id: "s1-p1", nameMn: "Бамбарууш Уналтгүй Машин (Цэнхэр)", nameEn: "Bamburuel Drop-Resistant Car (Blue)", category: "машин", price: 29900, rating: 4.8, stock: 15, tags: ["bamburuel", "цэнхэр", "уналтгүй"], descriptionMn: "Хүүхэд амар атгаж, налж тэврээд тоглоход эвтэйхэн. Уналтад тэсвэртэй.", descriptionEn: "Easy to hold and hug. Drop-resistant and super fun for little hands.", accent: "blue", imageUrl: "" },
+    { id: "s1-p2", nameMn: "Улбар Шар Тоглоомын Бамбарууш (Жолоо барих)", nameEn: "Orange Bamburuel Toy (Steering Fun)", category: "bamburush", price: 34900, rating: 4.7, stock: 8, tags: ["bamburuel", "улбар шар", "шинэ"], descriptionMn: "Гараар түлхэж, эргэлт хийлгээд тоглоход зориулагдсан хөгжилтэй загвар.", descriptionEn: "Made for pushing, turning, and endless giggles.", accent: "orange", imageUrl: "" },
     { id: "s1-p3", nameMn: "Цагаан Пастел Машин (Зөөлөн мэдрэмж)", nameEn: "White Pastel Car (Soft Feel)", category: "машин", price: 25900, rating: 4.6, stock: 12, tags: ["цагаан", "пастел", "зөөлөн"], descriptionMn: "Гөлгөр ирмэгтэй, гартаа эвтэйхэн. Өдөр бүрийн тоглоомд тохирно.", descriptionEn: "Smooth edges, comfortable in hands—perfect for everyday play.", accent: "yellow", imageUrl: "" },
     { id: "s1-p4", nameMn: "Аксессуар багц: Жижиг Дугуй & Чимэг (3 ш)", nameEn: "Accessory Set: Small Wheels & Decor (3 pcs)", category: "аксессуар", price: 12900, rating: 4.5, stock: 25, tags: ["аксессуар", "чимэг", "багц"], descriptionMn: "Машинаа гоёчилж, тоглоомын дүр төрхийг шинэчилнэ.", descriptionEn: "Upgrade your car’s look and refresh playtime.", accent: "blue", imageUrl: "" },
     { id: "s1-p5", nameMn: "Бөмбөрүүл Мини Машин (Халаасны хэмжээ)", nameEn: "Bamburuel Mini Car (Pocket Size)", category: "машин", price: 18900, rating: 4.4, stock: 20, tags: ["мини", "аялал", "хөнгөн"], descriptionMn: "Аялалд авч явахад тохиромжтой хүүхдийн дуртай мини тоглоом.", descriptionEn: "Great for travel—your kid’s favorite pocket toy.", accent: "orange", imageUrl: "" },
     { id: "s1-p6", nameMn: "Бөмбөрүүл Тоглоомын Машины Сэт (2 ш)", nameEn: "Bamburuel Car Set (2 pcs)", category: "bamburush", price: 52900, rating: 4.9, stock: 6, tags: ["багц", "2 ширхэг", "бэлэг"], descriptionMn: "Хосоор нь тоглох хөгжил. Нэгийг нь найздаа өгч болно.", descriptionEn: "Play together with a friend—perfect 2-car joy pack.", accent: "yellow", imageUrl: "" },
   ],
   site2: [
-    { id: "s2-p1", nameMn: "Зөөлөн Тэврэлт Бамбөрүүл Баавгай", nameEn: "Soft Hug Bamburuel Plush Bear", category: "plush", price: 38900, rating: 4.9, stock: 14, tags: ["зөөлөн", "тэврэлт", "утаагүй"], descriptionMn: "Унтах болон тоглох үед тэврэхэд хамгийн тухтай зөөлөн найз.", descriptionEn: "Ultra-soft plush companion built for naptime hugs and cozy play.", accent: "orange", imageUrl: "" },
+    { id: "s2-p1", nameMn: "Зөөлөн Тэврэлт Бамбарууш Баавгай", nameEn: "Soft Hug Bamburuel Plush Bear", category: "plush", price: 38900, rating: 4.9, stock: 14, tags: ["зөөлөн", "тэврэлт", "утаагүй"], descriptionMn: "Унтах болон тоглох үед тэврэхэд хамгийн тухтай зөөлөн найз.", descriptionEn: "Ultra-soft plush companion built for naptime hugs and cozy play.", accent: "orange", imageUrl: "" },
     { id: "s2-p2", nameMn: "Мэдрэхүйн Тоглоомын Хивс (Өнгөлөг зам)", nameEn: "Sensory Play Mat (Color Road)", category: "sensory", price: 64900, rating: 4.8, stock: 9, tags: ["мэдрэхүй", "хивс", "хөгжил"], descriptionMn: "Хүүхдийн хөл, гарын мэдрэхүйг хөгжүүлэх олон бүтэцтэй тоглоомын дэвсгэр.", descriptionEn: "Textured sensory play mat supporting tactile exploration and active play.", accent: "blue", imageUrl: "" },
     { id: "s2-p3", nameMn: "Бяцхан Төрсөн Өдрийн Бэлгийн Хайрцаг", nameEn: "Little Birthday Gift Box", category: "gift", price: 59900, rating: 4.9, stock: 11, tags: ["бэлэг", "хайрцаг", "төрсөн өдөр"], descriptionMn: "Гоёмсог бэлгийн хайрцаг, мэндчилгээний карт болон бяцхан тоглоомын багц.", descriptionEn: "Curated gift box with greeting card and kid-friendly surprise toys.", accent: "yellow", imageUrl: "" },
     { id: "s2-p4", nameMn: "Бяцхан Салбарын Тоглоомын Цагийн Эрх (1 цаг)", nameEn: "Kids Lounge Play Session Pass (1 hr)", category: "gift", price: 22000, rating: 4.7, stock: 30, tags: ["салбар", "тоглоомын цаг", "эрх"], descriptionMn: "Бөмбөрүүл Бяцхан Салбарт 1 цаг хөгжилтэй тоглох ваучер/эрх.", descriptionEn: "1-hour supervised play-lounge pass at Bamburuel Kids Branch.", accent: "blue", imageUrl: "" },
@@ -160,9 +160,9 @@ const translations = {
     admin: "Админ", cart: "Сагс", checkout: "Төлбөр төлөх", searchPlaceholder: "Энэ салбараас хайх...",
     addToCart: "Сагсанд нэмэх", inCart: "Сагсанд", outOfStock: "Дууссан", emptyCart: "Таны сагс хоосон байна.",
     continueShopping: "Дэлгүүр хэсэх", subtotal: "Дэд дүн", shipping: "Хүргэлт", free: "Үнэгүй", total: "Нийт дүн",
-    placeOrder: "Захиалга баталгаажуулах", qpayConfirm: "Төлбөр төлсөн (демо баталгаажуулах)",
+    placeOrder: "Захиалга баталгаажуулах", qpayConfirm: "Төлбөр төлсөн",
     orderSuccess: "Захиалга амжилттай бүртгэгдлээ!",
-    demoNotice: "Давхар дэлгүүрийн демо сайт: өгөгдөл localStorage-д хадгалагдана.",
+    demoNotice: "Давхар дэлгүүрийн сайт: өгөгдөл localStorage-д хадгалагдана.",
     name: "Хүлээн авагчийн нэр", phone: "Утасны дугаар", address: "Хүргэх хаяг", notes: "Нэмэлт тайлбар",
     cancel: "Болих", close: "Хаах", categoryAll: "Бүгд", freeShippingOver: "Хүргэлт: {amount}-аас дээш үнэгүй",
     heroCtaPrimary: "Дэлгүүр хэсэх", heroCtaSecondary: "Нөгөө салбарыг үзэх", stockLabel: "Үлдэгдэл",
@@ -170,7 +170,7 @@ const translations = {
     bankLabel: "Банк", accountHolder: "Хүлээн авагч", accountNumber: "Дансны дугаар", transferRef: "Гүйлгээний утга",
     copy: "Хуулах", copied: "Хуулсан", noOrders: "Захиалгын түүх хоосон байна.",
     adminLoginTitle: "Админ нэвтрэх",
-    adminLoginHint: "Анхны нууц код (PIN): 1234 (Тохиргоо хэсгээс өөрчилж болно)",
+    adminLoginHint: "Нууц код (PIN): **** (Тохиргоо хэсгээс өөрчилж болно)",
     login: "Нэвтрэх", logout: "Гарах", wrongPin: "Нууц код буруу байна!",
     tabProducts: "Бараанууд", tabOrders: "Захиалгууд", tabSettings: "Тохиргоо & PIN",
     addProduct: "Шинэ бараа нэмэх", editProduct: "Бараа засах", save: "Хадгалах", delete: "Устгах",
@@ -180,7 +180,7 @@ const translations = {
     customerSettingsDesc: "Нэр, утасны дугаар болон хүргэх хаягаа энд нэг удаа хадгалбал захиалга өгөх үед автоматаар бөглөгдөнө.",
     customerSaved: "Таны мэдээлэл амжилттай хадгалагдлаа!", adminAccessCardTitle: "Админ удирдлага",
     adminAccessCardDesc: "Дэлгүүрийн нэр, бараа, захиалга болон хүргэлтийн тохиргоог админ эрхээр засах.",
-    openAdmin: "Админ цэс рүү орох", qrHint: "Бодит орчинд банкны апп-аараа уншуулна уу, эсвэл доорх товчийг дарж демо захиалга бүртгүүлнэ үү.",
+    openAdmin: "Админ цэс рүү орох", qrHint: "Бодит орчинд банкны апп-аараа уншуулна уу, эсвэл доорх товчийг дарж захиалга бүртгүүлнэ үү.",
     stockLimit: "Үлдэгдлээс илүү нэмэх боломжгүй!", stockShort: "Дараах барааны үлдэгдэл хүрэлцэхгүй байна: ",
   },
   en: {
@@ -213,8 +213,8 @@ const translations = {
 const CATEGORY_LABELS = {
   site1: {
     машин: { mn: "Машин", en: "Cars" },
-    bamburush: { mn: "Бамбөрүүл", en: "Bamburuel" },
-    аксессуар: { mn: "Аксессуар", en: "Accessories" },
+    bamburush: { mn: "Бамбарууш", en: "TEDY" },
+    Бусад: { mn: "Бусад", en: "Бусад" },
   },
   site2: {
     plush: { mn: "Зөөлөн тоглоом", en: "Plush" },
