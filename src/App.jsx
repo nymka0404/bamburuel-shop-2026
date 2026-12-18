@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 
 import {
   ShoppingCart, Search, Minus, Plus, Globe, Truck, Star, QrCode, Landmark, Copy, Check, X,
   Trash2, Edit3, Package, ClipboardList, Settings, Lock, LogOut, RotateCcw, PlusCircle,
-  CheckCircle2, Clock, TrendingUp, Layers, Sparkles, User,
+  CheckCircle2, Clock, TrendingUp, Layers, Sparkles, User, ChevronLeft, ChevronRight,
 } from "lucide-react";
 
 const STORAGE_KEYS = {
@@ -72,8 +72,8 @@ const DEFAULT_PRODUCTS_BY_SITE = {
     { id: "s1-p2", nameMn: "Улбар Шар Тоглоомын Бамбарууш (Жолоо барих)", nameEn: "Orange Bamburuel Toy (Steering Fun)", category: "bamburush", price: 34900, rating: 4.7, stock: 8, tags: ["bamburuel", "улбар шар", "шинэ"], descriptionMn: "Гараар түлхэж, эргэлт хийлгээд тоглоход зориулагдсан хөгжилтэй загвар.", descriptionEn: "Made for pushing, turning, and endless giggles.", accent: "orange", imageUrl: "" },
     { id: "s1-p3", nameMn: "Цагаан Пастел Машин (Зөөлөн мэдрэмж)", nameEn: "White Pastel Car (Soft Feel)", category: "машин", price: 25900, rating: 4.6, stock: 12, tags: ["цагаан", "пастел", "зөөлөн"], descriptionMn: "Гөлгөр ирмэгтэй, гартаа эвтэйхэн. Өдөр бүрийн тоглоомд тохирно.", descriptionEn: "Smooth edges, comfortable in hands—perfect for everyday play.", accent: "yellow", imageUrl: "" },
     { id: "s1-p4", nameMn: "Аксессуар багц: Жижиг Дугуй & Чимэг (3 ш)", nameEn: "Accessory Set: Small Wheels & Decor (3 pcs)", category: "аксессуар", price: 12900, rating: 4.5, stock: 25, tags: ["аксессуар", "чимэг", "багц"], descriptionMn: "Машинаа гоёчилж, тоглоомын дүр төрхийг шинэчилнэ.", descriptionEn: "Upgrade your car’s look and refresh playtime.", accent: "blue", imageUrl: "" },
-    { id: "s1-p5", nameMn: "Бөмбөрүүл Мини Машин (Халаасны хэмжээ)", nameEn: "Bamburuel Mini Car (Pocket Size)", category: "машин", price: 18900, rating: 4.4, stock: 20, tags: ["мини", "аялал", "хөнгөн"], descriptionMn: "Аялалд авч явахад тохиромжтой хүүхдийн дуртай мини тоглоом.", descriptionEn: "Great for travel—your kid’s favorite pocket toy.", accent: "orange", imageUrl: "" },
-    { id: "s1-p6", nameMn: "Бөмбөрүүл Тоглоомын Машины Сэт (2 ш)", nameEn: "Bamburuel Car Set (2 pcs)", category: "bamburush", price: 52900, rating: 4.9, stock: 6, tags: ["багц", "2 ширхэг", "бэлэг"], descriptionMn: "Хосоор нь тоглох хөгжил. Нэгийг нь найздаа өгч болно.", descriptionEn: "Play together with a friend—perfect 2-car joy pack.", accent: "yellow", imageUrl: "" },
+    { id: "s1-p5", nameMn: "Бамбарууш Мини Машин (Халаасны хэмжээ)", nameEn: "Bamburuel Mini Car (Pocket Size)", category: "машин", price: 18900, rating: 4.4, stock: 20, tags: ["мини", "аялал", "хөнгөн"], descriptionMn: "Аялалд авч явахад тохиромжтой хүүхдийн дуртай мини тоглоом.", descriptionEn: "Great for travel—your kid’s favorite pocket toy.", accent: "orange", imageUrl: "" },
+    { id: "s1-p6", nameMn: "Бамбарууш Тоглоомын Машины Сэт (2 ш)", nameEn: "Bamburuel Car Set (2 pcs)", category: "bamburush", price: 52900, rating: 4.9, stock: 6, tags: ["багц", "2 ширхэг", "бэлэг"], descriptionMn: "Хосоор нь тоглох хөгжил. Нэгийг нь найздаа өгч болно.", descriptionEn: "Play together with a friend—perfect 2-car joy pack.", accent: "yellow", imageUrl: "" },
   ],
   site2: [
     { id: "s2-p1", nameMn: "Зөөлөн Тэврэлт Бамбарууш Баавгай", nameEn: "Soft Hug Bamburuel Plush Bear", category: "plush", price: 38900, rating: 4.9, stock: 14, tags: ["зөөлөн", "тэврэлт", "утаагүй"], descriptionMn: "Унтах болон тоглох үед тэврэхэд хамгийн тухтай зөөлөн найз.", descriptionEn: "Ultra-soft plush companion built for naptime hugs and cozy play.", accent: "orange", imageUrl: "" },
@@ -356,6 +356,42 @@ function PlayLoungeIllustration({ accent = "orange", className = "w-full h-44" }
 }
 
 function ProductVisual({ product, siteId, className = "w-full h-44" }) {
+ const getProductImages = (product) => {
+  if (!product) return [];
+  const list = [];
+  if (product.imageUrl && product.imageUrl.trim() !== "") {
+    list.push(product.imageUrl.trim());
+  }
+  if (Array.isArray(product.images)) {
+    product.images.forEach((url) => {
+      const clean = String(url || "").trim();
+      if (clean && !list.includes(clean)) list.push(clean);
+    });
+  }
+  return list;
+};
+
+function ProductVisual({ product, siteId, className = "w-full h-44", imageSrc }) {
+  const [imgError, setImgError] = useState(false);
+  const activeUrl = imageSrc !== undefined ? imageSrc : getProductImages(product)[0] || "";
+
+  useEffect(() => {
+    setImgError(false);
+  }, [activeUrl]);
+
+  if (activeUrl && !imgError) {
+    return (
+      <img
+        src={activeUrl}
+        alt={product.nameMn}
+        className={`${className} object-cover rounded-2xl`}
+        onError={() => setImgError(true)}
+      />
+    );
+  }
+  if (siteId === "site2") return <PlayLoungeIllustration accent={product.accent} className={className} />;
+  return <ToyCarIllustration accent={product.accent} className={className} />;
+}
   const [imgError, setImgError] = useState(false);
 
   // FIX: зургийн линк солигдоход алдааны төлвийг дахин шалгана
@@ -476,6 +512,119 @@ function SiteSettingsEditor({ siteKey, title, colorCls, boxCls, btnCls, draft, o
 
 export default function App() {
   const [lang, setLang] = useState("mn");
+  const [ghConfig, setGhConfig] = useState(() => {
+  try {
+    const saved = sessionStorage.getItem("bamburuel_gh_sync");
+    return saved
+      ? JSON.parse(saved)
+      : { owner: "", repo: "", branch: "main", token: "" };
+  } catch {
+    return { owner: "", repo: "", branch: "main", token: "" };
+  }
+});
+const [ghSaving, setGhSaving] = useState(false);
+
+useEffect(() => {
+  try {
+    sessionStorage.setItem("bamburuel_gh_sync", JSON.stringify(ghConfig));
+  } catch {
+    // ignore
+  }
+}, [ghConfig]);
+useEffect(() => {
+  let cancelled = false;
+  fetch("/store-data.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((remote) => {
+      if (cancelled || !remote) return;
+      if (remote.productsBySite) {
+        setProductsBySite((prev) => ({
+          site1: Array.isArray(remote.productsBySite.site1) ? remote.productsBySite.site1 : prev.site1,
+          site2: Array.isArray(remote.productsBySite.site2) ? remote.productsBySite.site2 : prev.site2,
+        }));
+      }
+      if (remote.settings) {
+        setSettings((prev) => ({
+          ...prev,
+          ...remote.settings,
+          sites: {
+            site1: { ...prev.sites.site1, ...(remote.settings.sites?.site1 || {}) },
+            site2: { ...prev.sites.site2, ...(remote.settings.sites?.site2 || {}) },
+          },
+        }));
+      }
+    })
+    .catch(() => {});
+  return () => {
+    cancelled = true;
+  };
+}, []);s
+
+const handlePublishToGitHub = async () => {
+  if (!ghConfig.owner.trim() || !ghConfig.repo.trim() || !ghConfig.token.trim()) {
+    showToast(
+      lang === "mn"
+        ? "GitHub Owner, Repo болон Token-ийг бөглөнө үү."
+        : "Please fill GitHub Owner, Repo, and Token."
+    );
+    return;
+  }
+
+  const { adminPin, ...publicSettings } = settings;
+  const payload = {
+    settings: publicSettings,
+    productsBySite,
+  };
+
+  setGhSaving(true);
+  try {
+    await commitStoreDataToGitHub({
+      owner: ghConfig.owner.trim(),
+      repo: ghConfig.repo.trim(),
+      branch: (ghConfig.branch || "main").trim(),
+      token: ghConfig.token.trim(),
+      payload,
+      message: `admin: update store (${new Date().toISOString().slice(0, 16)})`,
+    });
+    showToast(
+      lang === "mn"
+        ? "GitHub руу амжилттай хадгалагдлаа! Deploy дуусахад бүх төхөөрөмж дээр шинэчлэгдэнэ."
+        : "Committed to GitHub! Changes will appear on all devices after deploy."
+    );
+  } catch (err) {
+    showToast(err.message || "GitHub commit failed");
+  } finally {
+    setGhSaving(false);
+  }
+};
+  useEffect(() => {
+  let cancelled = false;
+  fetch("/store-data.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((remote) => {
+      if (cancelled || !remote) return;
+      if (remote.productsBySite) {
+        setProductsBySite((prev) => ({
+          site1: remote.productsBySite.site1 ?? prev.site1,
+          site2: remote.productsBySite.site2 ?? prev.site2,
+        }));
+      }
+      if (remote.settings) {
+        setSettings((prev) => ({
+          ...prev,
+          ...remote.settings,
+          sites: {
+            site1: { ...prev.sites.site1, ...(remote.settings.sites?.site1 || {}) },
+            site2: { ...prev.sites.site2, ...(remote.settings.sites?.site2 || {}) },
+          },
+        }));
+      }
+    })
+    .catch(() => {});
+  return () => {
+    cancelled = true;
+  };
+}, []);
   const T = translations[lang];
 
   const [settings, setSettings] = useState(loadSettings);
@@ -496,6 +645,10 @@ export default function App() {
   const [activeCat, setActiveCat] = useState("all");
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [previewProduct, setPreviewProduct] = useState(null); // { product, siteId }
+  const [previewImgIdx, setPreviewImgIdx] = useState(0);
+  const openProductPreview = (product, siteId) => { setPreviewProduct({ product, siteId });      setPreviewImgIdx(0);
+  };
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
 
@@ -763,6 +916,7 @@ export default function App() {
       descriptionEn: "",
       accent: targetSite === "site1" ? "blue" : "orange",
       imageUrl: "",
+      images: Array.isArray(p.images) ? p.images.join("\n") : p.images || "",
     });
   };
 
@@ -791,6 +945,11 @@ export default function App() {
       descriptionEn: editingProduct.descriptionEn,
       accent: editingProduct.accent,
       imageUrl: editingProduct.imageUrl || "",
+      images: String(editingProduct.images || "")
+       .split(/[\n,]+/)
+       .map((u) => u.trim())
+      .filter(Boolean),
+      
     };
 
     setProductsBySite((prev) => {
@@ -873,6 +1032,7 @@ export default function App() {
         lang === "mn"
           ? "Зураг ачаалагдлаа! 'Хадгалах' дарж баталгаажуулна уу."
           : "Image loaded! Click 'Save' to apply."
+          
       );
     };
     reader.onerror = () => showToast(lang === "mn" ? "Зургийг уншиж чадсангүй." : "Could not read the image.");
@@ -1142,7 +1302,19 @@ export default function App() {
                           {Number(p.rating).toFixed(1)}
                         </span>
                       </div>
-                      <ProductVisual product={p} siteId={activeSite} />
+                      <button
+  type="button"
+  onClick={() => openProductPreview(p, activeSite)}
+  className="w-full block relative group cursor-zoom-in focus:outline-none"
+  title={lang === "mn" ? "Зураг томруулж үзэх" : "View photos"}
+>
+  <ProductVisual product={p} siteId={activeSite} />
+  {getProductImages(p).length > 1 && (
+    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-bold">
+      1 / {getProductImages(p).length}
+    </span>
+  )}
+</button>
                     </div>
 
                     <div className="p-5 flex-1 flex flex-col">
@@ -1651,6 +1823,58 @@ export default function App() {
                         <RotateCcw className="w-4 h-4" />
                         <span>{T.resetDemo}</span>
                       </button>
+                      <div className="bg-white rounded-3xl border border-slate-200 p-5 space-y-3">
+  <div className="flex items-center justify-between gap-2">
+    <h3 className="font-extrabold text-base text-slate-900">
+      {lang === "mn" ? "GitHub руу нийтлэх (Бүх төхөөрөмжид хадгалах)" : "Publish to GitHub"}
+    </h3>
+    <span className="text-xs font-semibold text-slate-500">public/store-data.json</span>
+  </div>
+
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+    <input
+      placeholder="GitHub Username (Owner)"
+      value={ghConfig.owner}
+      onChange={(e) => setGhConfig({ ...ghConfig, owner: e.target.value })}
+      className="px-3 py-2 rounded-xl border border-slate-200 text-sm"
+    />
+    <input
+      placeholder="Repository нэр (Repo)"
+      value={ghConfig.repo}
+      onChange={(e) => setGhConfig({ ...ghConfig, repo: e.target.value })}
+      className="px-3 py-2 rounded-xl border border-slate-200 text-sm"
+    />
+    <input
+      placeholder="Branch (main)"
+      value={ghConfig.branch}
+      onChange={(e) => setGhConfig({ ...ghConfig, branch: e.target.value })}
+      className="px-3 py-2 rounded-xl border border-slate-200 text-sm"
+    />
+  </div>
+
+  <input
+    type="password"
+    placeholder="Fine-grained Token (github_pat_...)"
+    value={ghConfig.token}
+    onChange={(e) => setGhConfig({ ...ghConfig, token: e.target.value })}
+    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+  />
+
+  <button
+    type="button"
+    disabled={ghSaving}
+    onClick={handlePublishToGitHub}
+    className="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 text-white text-sm font-bold"
+  >
+    {ghSaving
+      ? lang === "mn"
+        ? "GitHub руу илгээж байна..."
+        : "Publishing..."
+      : lang === "mn"
+      ? "GitHub руу шууд хадгалах (Commit)"
+      : "Commit to GitHub"}
+  </button>
+</div>
                     </div>
                   </form>
                 )}
@@ -1982,6 +2206,17 @@ export default function App() {
               onChange={(e) => setEditingProduct({ ...editingProduct, imageUrl: e.target.value })}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
             />
+            <textarea
+             placeholder={
+             lang === "mn"
+             ? "Нэмэлт зургийн линкүүд (мөр бүрт 1 URL)"
+             : "Additional image URLs (one per line)"
+             }
+             rows={2}
+             value={editingProduct.images || ""}
+             onChange={(e) => setEditingProduct({ ...editingProduct, images: e.target.value })}
+             className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+           />
             <input
               placeholder="Түлхүүр үгс (таслалаар)"
               value={editingProduct.tags}
@@ -2014,6 +2249,117 @@ export default function App() {
           </form>
         </div>
       )}
+      {/* Product Image Gallery Modal */}
+{previewProduct && (() => {
+  const { product: p, siteId: pSite } = previewProduct;
+  const imgs = getProductImages(p);
+  const hasMultiple = imgs.length > 1;
+  const safeIdx = imgs.length > 0 ? previewImgIdx % imgs.length : 0;
+  const activeSrc = imgs[safeIdx];
+  const qtyInCart = cart.find((x) => x.siteId === pSite && x.productId === p.id)?.qty || 0;
+  const isOut = Number(p.stock) <= 0;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 bg-slate-900/55 backdrop-blur-xs" onClick={() => setPreviewProduct(null)} />
+      <div className="relative z-10 w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+          <div className="font-extrabold text-base text-slate-900 truncate">
+            {lang === "mn" ? p.nameMn : p.nameEn}
+          </div>
+          <button
+            type="button"
+            onClick={() => setPreviewProduct(null)}
+            className="p-1.5 rounded-xl hover:bg-slate-100 shrink-0"
+            aria-label={T.close}
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="p-5 space-y-4">
+          <div className="relative rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-center">
+            <ProductVisual
+              product={p}
+              siteId={pSite}
+              imageSrc={activeSrc}
+              className="w-full h-64 sm:h-72"
+            />
+
+            {hasMultiple && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPreviewImgIdx((i) => (i - 1 + imgs.length) % imgs.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md border border-slate-200 flex items-center justify-center"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft className="w-5 h-5 text-slate-800" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewImgIdx((i) => (i + 1) % imgs.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md border border-slate-200 flex items-center justify-center"
+                  aria-label="Next image"
+                >
+                  <ChevronRight className="w-5 h-5 text-slate-800" />
+                </button>
+                <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-xs font-bold">
+                  {safeIdx + 1} / {imgs.length}
+                </span>
+              </>
+            )}
+          </div>
+
+          {hasMultiple && (
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {imgs.map((url, idx) => (
+                <button
+                  key={`${url}-${idx}`}
+                  type="button"
+                  onClick={() => setPreviewImgIdx(idx)}
+                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                    idx === safeIdx ? "border-sky-600 scale-105" : "border-slate-200 opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  <img src={url} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+
+          <p className="text-sm text-slate-600">
+            {lang === "mn" ? p.descriptionMn : p.descriptionEn}
+          </p>
+
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-xl font-black text-sky-700">{currency(p.price)}</div>
+              <div className={`text-xs font-semibold ${isOut ? "text-rose-600" : "text-emerald-600"}`}>
+                {isOut ? T.outOfStock : `${T.stockLabel}: ${p.stock}`}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              disabled={isOut}
+              onClick={() => addToCart(pSite, p.id)}
+              className={`px-5 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
+                isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
+              }`}
+            >
+              {isOut
+                ? T.outOfStock
+                : qtyInCart > 0
+                ? `${T.addToCart} (${qtyInCart})`
+                : T.addToCart}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+})()}
     </div>
   );
 }
