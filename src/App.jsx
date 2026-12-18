@@ -934,6 +934,10 @@ const handlePublishToGitHub = async () => {
       ...p,
       siteId: targetSite,
       tags: Array.isArray(p.tags) ? p.tags.join(", ") : p.tags || "",
+      // Хэрэв `editingProduct` state-ээс авч байгаа бол:
+images: Array.isArray(editingProduct?.images)
+  ? editingProduct.images.join("\n")
+  : editingProduct?.images || "",
     });
   };
 
@@ -954,6 +958,7 @@ const handlePublishToGitHub = async () => {
       descriptionEn: editingProduct.descriptionEn,
       accent: editingProduct.accent,
       imageUrl: editingProduct.imageUrl || "",
+      images: Array.isArray(product?.images) ? product.images.join("\n") : product?.images || "",
       images: String(editingProduct.images || "")
        .split(/[\n,]+/)
        .map((u) => u.trim())
