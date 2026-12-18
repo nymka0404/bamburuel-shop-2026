@@ -4,7 +4,16 @@ import {
   Trash2, Edit3, Package, ClipboardList, Settings, Lock, LogOut, RotateCcw, PlusCircle,
   CheckCircle2, Clock, TrendingUp, Layers, Sparkles, User, ChevronLeft, ChevronRight,
 } from "lucide-react";
-
+function getProductImages(product) {
+  if (!product) return [];
+  if (Array.isArray(product.images) && product.images.length > 0) {
+    return product.images.map((u) => String(u || "").trim()).filter(Boolean);
+  }
+  if (product.image) {
+    return [String(product.image).trim()].filter(Boolean);
+  }
+  return [];
+}
 const STORAGE_KEYS = {
   cart: "bamburuel_dual_cart_v1",
   productsBySite: "bamburuel_dual_products_v1",
