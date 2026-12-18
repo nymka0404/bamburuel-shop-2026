@@ -1313,9 +1313,11 @@ const handlePublishToGitHub = async () => {
                       </div>
                       <button
   type="button"
-  onClick={() => openProductPreview(previewProduct, activeSite)}
-  className="w-full block relative group cursor-zoom-in focus:outline-none"
-  title={lang === "mn" ? "Зураг томруулж үзэх" : "View photos"}
+  disabled={isOut || !previewProduct?.product?.id}
+  onClick={() => addToCart(pSite, previewProduct.product.id)}
+  className={`px-5 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
+    isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
+  }`}
 >
   <ProductVisual product={p} siteId={activeSite} />
   {getProductImages(p).length > 1 && (
