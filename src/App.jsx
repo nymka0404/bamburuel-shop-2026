@@ -558,7 +558,7 @@ useEffect(() => {
   return () => {
     cancelled = true;
   };
-}, []);s
+}, []);
 
 const handlePublishToGitHub = async () => {
   if (!ghConfig.owner.trim() || !ghConfig.repo.trim() || !ghConfig.token.trim()) {
@@ -1814,6 +1814,7 @@ const handlePublishToGitHub = async () => {
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
                       <button type="submit" className="px-6 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">
                         {T.save}
+                      
                       </button>
                       <button
                         type="button"
