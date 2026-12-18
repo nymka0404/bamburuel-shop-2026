@@ -2350,20 +2350,31 @@ const handlePublishToGitHub = async () => {
               </div>
             </div>
 
-            <button
-              type="button"
-              disabled={isOut}
-              onClick={() => addToCart(pSite,p.id)}
-              className={`px-5 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
-                isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
-              }`}
-            >
-              {isOut
-                ? T.outOfStock
-                : qtyInCart > 0
-                ? `${T.addToCart} (${qtyInCart})`
-                : T.addToCart}
-            </button>
+           <button
+  type="button"
+  disabled={isOut}
+  onClick={() => {
+    const targetProduct =
+      (typeof p !== "undefined" && p) ||
+      (typeof product !== "undefined" && product) ||
+      (typeof modalProduct !== "undefined" && modalProduct) ||
+      (typeof selectedProduct !== "undefined" && selectedProduct) ||
+      (typeof activeProduct !== "undefined" && activeProduct) ||
+      null;
+
+    if (!targetProduct?.id) return;
+    addToCart(pSite, targetProduct.id);
+  }}
+  className={`px-5 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
+    isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
+  }`}
+>
+  {isOut
+    ? T.outOfStock
+    : qtyInCart > 0
+    ? `${T.addToCart} (${qtyInCart})`
+    : T.addToCart}
+</button>
           </div>
         </div>
       </div>
