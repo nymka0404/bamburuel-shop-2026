@@ -925,7 +925,7 @@ const handlePublishToGitHub = async () => {
       descriptionEn: "",
       accent: targetSite === "site1" ? "blue" : "orange",
       imageUrl: "",
-      images: Array.isArray(product.images) ? product.images.join("\n") : product.images || "",
+      images: Array.isArray(p.images) ? p.images.join("\n") : p.images || "",
     });
   };
 
@@ -1313,7 +1313,7 @@ const handlePublishToGitHub = async () => {
                       </div>
                       <button
   type="button"
-  onClick={() => openProductPreview(p, activeSite)}
+  onClick={() => openProductPreview(previewProduct, activeSite)}
   className="w-full block relative group cursor-zoom-in focus:outline-none"
   title={lang === "mn" ? "Зураг томруулж үзэх" : "View photos"}
 >
@@ -1349,7 +1349,7 @@ const handlePublishToGitHub = async () => {
                         {qtyInCart > 0 ? (
                           <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-2xl">
                             <button
-                              onClick={() => setLineQty(activeSite, p.id, qtyInCart - 1)}
+                              onClick={() => setLineQty(activeSite, previewProduct.id, qtyInCart - 1)}
                               className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center hover:bg-slate-50"
                               aria-label="Decrease"
                             >
@@ -1357,7 +1357,7 @@ const handlePublishToGitHub = async () => {
                             </button>
                             <span className="w-6 text-center text-sm font-bold">{qtyInCart}</span>
                             <button
-                              onClick={() => setLineQty(activeSite, p.id, qtyInCart + 1)}
+                              onClick={() => setLineQty(activeSite, previewProduct.id , qtyInCart + 1)}
                               className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center hover:bg-slate-50"
                               aria-label="Increase"
                             >
@@ -1367,7 +1367,7 @@ const handlePublishToGitHub = async () => {
                         ) : (
                           <button
                             disabled={isOut}
-                            onClick={() => addToCart(activeSite, p.id)}
+                            onClick={() => addToCart(activeSite, previewProduct.id)}
                             className={`px-4 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
                               isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
                             }`}
@@ -1672,7 +1672,7 @@ const handlePublishToGitHub = async () => {
                                   <span>{lang === "mn" ? "Засах" : "Edit"}</span>
                                 </button>
                                 <button
-                                  onClick={() => deleteProduct(adminTargetSite, p.id)}
+                                  onClick={() => deleteProduct(adminTargetSite, previewProductp.id)}
                                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -2353,7 +2353,7 @@ const handlePublishToGitHub = async () => {
             <button
               type="button"
               disabled={isOut}
-              onClick={() => addToCart(pSite, p.id)}
+              onClick={() => addToCart(pSite,p.id)}
               className={`px-5 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
                 isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
               }`}
