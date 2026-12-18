@@ -2353,7 +2353,7 @@ const handlePublishToGitHub = async () => {
             <button
               type="button"
               disabled={isOut}
-              onClick={() => addToCart(pSite, p.id)}
+              onClick={() => addToCart(pSite, modalProduct.id)}
               className={`px-5 py-2.5 rounded-2xl text-sm font-bold text-white transition-colors ${
                 isOut ? "bg-slate-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
               }`}
